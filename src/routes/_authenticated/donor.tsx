@@ -83,9 +83,9 @@ function DonorDashboard() {
 
   async function postListing(e: React.FormEvent) {
     e.preventDefault();
+    console.log("FC submit handler", { hasProfile: !!profile });
     if (!profile) return;
     setBusy(true);
-    console.log("FC posting", profile.id, foodType, quantity, pickup);
     const nowDate = new Date();
     const { error } = await supabase.from("listings").insert({
       donor_id: profile.id,
