@@ -23,6 +23,7 @@ function DonorDashboard() {
   const queryClient = useQueryClient();
   const now = useNow();
   const { data: profile, isLoading: profileLoading } = useProfile();
+  console.log("FC render", { profile, listingsLen: undefined });
 
   useEffect(() => {
     if (!profileLoading && profile?.role === "ngo") navigate({ to: "/ngo", replace: true });
