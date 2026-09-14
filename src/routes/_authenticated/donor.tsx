@@ -23,7 +23,6 @@ function DonorDashboard() {
   const queryClient = useQueryClient();
   const now = useNow();
   const { data: profile, isLoading: profileLoading } = useProfile();
-  console.log("FC render", { profile, listingsLen: undefined });
 
   useEffect(() => {
     if (!profileLoading && profile?.role === "ngo") navigate({ to: "/ngo", replace: true });
@@ -84,7 +83,6 @@ function DonorDashboard() {
 
   async function postListing(e: React.FormEvent) {
     e.preventDefault();
-    console.log("FC submit handler", { hasProfile: !!profile });
     if (!profile) return;
     setBusy(true);
     const nowDate = new Date();
