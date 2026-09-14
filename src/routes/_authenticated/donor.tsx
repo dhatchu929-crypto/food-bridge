@@ -83,7 +83,6 @@ function DonorDashboard() {
 
   async function postListing(e: React.FormEvent) {
     e.preventDefault();
-    console.log("FC submit handler", { hasProfile: !!profile });
     if (!profile) return;
     setBusy(true);
     const nowDate = new Date();
@@ -216,10 +215,10 @@ function DonorDashboard() {
 
           <button
             type="submit"
-            disabled={busy}
+            disabled={busy || !profile}
             className="w-full rounded-md bg-marigold px-4 py-2.5 text-sm font-semibold text-forest hover:brightness-95 disabled:opacity-60"
           >
-            {busy ? "Posting…" : "Post listing"}
+            {busy ? "Posting…" : !profile ? "Loading account…" : "Post listing"}
           </button>
         </form>
 
