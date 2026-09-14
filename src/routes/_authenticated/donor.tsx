@@ -215,10 +215,10 @@ function DonorDashboard() {
 
           <button
             type="submit"
-            disabled={busy}
+            disabled={busy || !profile}
             className="w-full rounded-md bg-marigold px-4 py-2.5 text-sm font-semibold text-forest hover:brightness-95 disabled:opacity-60"
           >
-            {busy ? "Posting…" : "Post listing"}
+            {busy ? "Posting…" : !profile ? "Loading account…" : "Post listing"}
           </button>
         </form>
 
